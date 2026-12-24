@@ -96,6 +96,10 @@ export async function handleRequest(
   const url = new URL(request.url);
   const path = url.pathname;
 
+  if (config.gatewaySecret && request.headers.get("X-Gateway-Secret") !== config.gatewaySecret) {
+    return jsonResponse(401, { ok: false, error: "unauthorized" });
+  }
+
   if (request.method === "GET" && path === "/") {
     return new Response(
       `<!doctype html><html lang="en"><head><meta charset="utf-8">` +

@@ -79,6 +79,8 @@ export interface BridgeConfig {
   webhookSecret: string;
   /** Bearer secret for POST /reconcile. Falls back to webhookSecret. */
   reconcileSecret: string;
+  /** Optional; when set, requests must carry X-Gateway-Secret (gateway-only access). */
+  gatewaySecret?: string | null;
   /** Repos to reconcile, "owner/name". Webhooks are accepted for any repo. */
   repos: string[];
   properties: PropertyNames;

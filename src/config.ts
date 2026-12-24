@@ -7,6 +7,8 @@ export interface Env {
   GITHUB_TOKEN?: string;
   GITHUB_WEBHOOK_SECRET?: string;
   RECONCILE_SECRET?: string;
+  /** Optional shared secret required in X-Gateway-Secret header. */
+  GATEWAY_SECRET?: string;
   /** Comma-separated "owner/name" list for reconciliation. */
   GITHUB_REPOS?: string;
   /** Optional JSON object overriding Notion property names. */
@@ -32,6 +34,7 @@ export function loadConfig(env: Env): BridgeConfig {
     githubToken: env.GITHUB_TOKEN ?? null,
     webhookSecret: env.GITHUB_WEBHOOK_SECRET as string,
     reconcileSecret: env.RECONCILE_SECRET ?? (env.GITHUB_WEBHOOK_SECRET as string),
+    gatewaySecret: env.GATEWAY_SECRET ?? null,
     repos: (env.GITHUB_REPOS ?? "")
       .split(",")
       .map((r) => r.trim())
