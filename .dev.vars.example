@@ -1,0 +1,13 @@
+# Local development variables (wrangler dev reads .dev.vars).
+# Copy this file to .dev.vars and fill in real values locally.
+# .dev.vars is gitignored — never commit real secrets.
+
+NOTION_TOKEN=replace-with-your-notion-integration-token
+NOTION_DATABASE_ID=replace-with-your-notion-database-id
+GITHUB_WEBHOOK_SECRET=replace-with-a-random-secret-e-g-openssl-rand-hex-32
+
+# Optional:
+# GITHUB_TOKEN=replace-with-a-fine-grained-pat
+# RECONCILE_SECRET=replace-with-a-separate-bearer-secret
+# GITHUB_REPOS=owner/name,owner/other
+# NOTION_PROPERTIES_JSON={"dueDate":"Due date"}
