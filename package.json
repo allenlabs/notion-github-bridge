@@ -1,0 +1,23 @@
+{
+  "description": "Real-time one-way GitHub -> Notion sync bridge (Cloudflare Worker webhook receiver + MCP tools). GitHub owns issue/PR fields; Notion owns personal planning fields.",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241218.0",
+    "typescript": "^5.7.2",
+    "wrangler": "^3.99.0",
+    "@types/node": "^22.10.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "name": "notion-github-bridge",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "mcp": "node src/mcp-server.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
