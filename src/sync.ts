@@ -96,6 +96,21 @@ export async function handleRequest(
   const url = new URL(request.url);
   const path = url.pathname;
 
+  if (request.method === "GET" && path === "/") {
+    return new Response(
+      `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
+        `<meta name="viewport" content="width=device-width, initial-scale=1">` +
+        `<title>notion-github-bridge</title></head><body>` +
+        `<h1>notion-github-bridge</h1>` +
+        `<p>Status: ok. GitHub issues and pull requests sync to Notion in real time.</p>` +
+        `<ul><li><a href="/health">/health</a></li>` +
+        `<li>POST /webhook (GitHub webhook receiver)</li>` +
+        `<li>POST /reconcile (Bearer authorized)</li></ul>` +
+        `</body></html>`,
+      { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } },
+    );
+  }
+
   if (request.method === "GET" && path === "/health") {
     return jsonResponse(200, { ok: true });
   }
