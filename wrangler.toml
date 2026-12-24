@@ -1,0 +1,18 @@
+# notion-github-bridge — Cloudflare Worker configuration.
+# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "notion-github-bridge"
+main = "src/worker.ts"
+compatibility_date = "2024-12-18"
+
+# Secrets are NEVER set here. Set them with:
+#   wrangler secret put NOTION_TOKEN
+#   wrangler secret put NOTION_DATABASE_ID
+#   wrangler secret put GITHUB_WEBHOOK_SECRET
+#   wrangler secret put GITHUB_TOKEN        # optional, for MCP write tools / reconciliation
+#   wrangler secret put RECONCILE_SECRET    # optional, defaults to GITHUB_WEBHOOK_SECRET
+#
+# Non-secret vars only, for example (uncomment and fill in):
+# [vars]
+# GITHUB_REPOS = "owner/name,owner/other"   # repos reconciled by POST /reconcile
+# NOTION_PROPERTIES_JSON = "{\"dueDate\":\"Due date\"}"  # override Notion property names
